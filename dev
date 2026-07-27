@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АгроБиоТехноПарк — Республика Саха (Якутия) · Концепция</title>
+<link href="https://cdn.jsdelivr.net/fontsource/css/bitter@latest/cyrillic-600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/css/bitter@latest/cyrillic-800.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/css/golos-text@latest/cyrillic-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/css/golos-text@latest/cyrillic-500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/css/golos-text@latest/cyrillic-600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/css/jetbrains-mono@latest/cyrillic-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/css/jetbrains-mono@latest/cyrillic-700.css" rel="stylesheet">
+<style>
+:root{
+  --snow:#F5F6F1; --snow2:#ECEEE7; --paper:#FBFBF7;
+  --stone:#D9DCD2; --stone2:#C2C7B9; --stonet:#878D7E;
+  --ink:#2E3330; --mut:#68705F; --faint:#989E8E;
+  --graphite:#3A4042; --avocado:#7C8F4F; --moss:#49583B; --wood:#8A6A4C; --bilberry:#4A5A85; --lingon:#A84732;
+  --past-wood:#EADFCF; --past-moss:#DCE7CD;
+  --line:rgba(70,78,62,.16); --line2:rgba(70,78,62,.34);
+  --disp:'Bitter',Georgia,serif; --body:'Golos Text',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  --topH:62px; --dockH:66px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--snow);color:var(--ink);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.48 0 0 0 0 0.40 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+button,input,textarea,select{font-family:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+.logo-svg{display:block}
+
+/* ---------- верхняя панель ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--topH);z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(14px,2.4vw,28px);background:var(--paper);border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand .mark{width:40px;height:40px;flex:0 0 auto}
+.brand b{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:.01em;display:block;line-height:1.1}
+.brand span{font-family:var(--mono);font-size:11.5px;color:var(--stonet);letter-spacing:.14em;text-transform:uppercase}
+.top-right{font-family:var(--mono);font-size:12.5px;color:var(--mut);text-align:right;line-height:1.55}
+.top-right em{font-style:normal;color:var(--moss);font-weight:700}
+.prog{position:fixed;top:var(--topH);left:0;height:2px;background:var(--avocado);z-index:41;width:12.5%;transition:width .5s ease}
+
+/* ---------- каркас ---------- */
+#deck{position:fixed;top:var(--topH);bottom:var(--dockH);left:0;right:0;z-index:2}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;
+  padding:clamp(12px,2.2vh,24px) clamp(16px,3.4vw,50px) clamp(10px,1.8vh,16px);display:flex;flex-direction:column;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .05s,transform .5s ease .05s}
+.slide .rv{opacity:0;transform:translateY(12px);transition:opacity .55s ease var(--d,0s),transform .55s ease var(--d,0s)}
+.slide.active .rv{opacity:1;transform:none}
+
+.sec-tag{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);display:flex;align-items:center;gap:10px}
+.sec-tag::before{content:'';width:26px;height:2px;background:var(--avocado)}
+h2.sec-title{font-family:var(--disp);font-weight:800;font-size:clamp(23px,2.9vw,38px);line-height:1.12;margin-top:9px}
+.sec-head{flex:0 0 auto;margin-bottom:clamp(10px,1.8vh,20px)}
+.sec-head .row{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--line2);color:var(--mut);background:var(--paper)}
+.chip b{color:var(--ink);font-weight:700}
+
+/* универсальные поля */
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stonet);display:block;margin-bottom:6px}
+.in{width:100%;background:var(--snow);border:1px solid var(--line2);padding:10px 12px;font-size:15px;outline:none;transition:.2s}
+.in:focus,.ta:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(73,88,59,.12)}
+.ta{width:100%;background:var(--snow);border:1px solid var(--line2);padding:10px 12px;font-size:14.5px;line-height:1.6;resize:vertical;outline:none;min-height:78px;color:var(--mut)}
+
+/* ---------- слайд 1 · титул ---------- */
+.s1-body{flex:1;display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(20px,3.5vw,56px);align-items:center;min-height:0;padding-bottom:96px}
+.brandmark{width:74px;height:74px;margin-bottom:6px}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.kicker i{width:9px;height:9px;background:var(--lingon);display:inline-block}
+.mega{font-family:var(--disp);font-weight:800;line-height:1.02;font-size:clamp(44px,6.8vw,96px);margin:14px 0 18px;user-select:none}
+.mega div{display:flex;align-items:center;gap:16px}
+.mega .h-moss{color:transparent;-webkit-text-stroke:1.8px var(--moss)}
+.mega .h-wood{color:transparent;-webkit-text-stroke:1.8px var(--wood)}
+.mega .reg{font-family:var(--mono);font-size:clamp(12px,1.05vw,15px);-webkit-text-stroke:0;color:var(--snow);background:var(--wood);
+  padding:6px 11px;letter-spacing:.14em;font-weight:700;transform:translateY(-1.3em)}
+.lead{max-width:56ch;color:var(--mut);font-size:clamp(15.5px,1.32vw,18.5px);line-height:1.62}
+.lead b{color:var(--ink);font-weight:600}
+.s1-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+.passport{background:var(--paper);border:1px solid var(--line2);border-top:4px solid var(--moss);position:relative;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);padding:22px 24px 18px;box-shadow:0 18px 44px rgba(70,78,62,.14)}
+.passport h3{font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--moss);margin-bottom:14px}
+.passport .pr{display:grid;grid-template-columns:124px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:14.5px}
+.passport .pr:last-of-type{border-bottom:none}
+.passport dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--stonet);padding-top:3px}
+.passport dd{color:var(--ink);line-height:1.42}
+.passport dd em{font-style:normal;color:var(--moss);font-weight:600}
+.p-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:14px}
+.barcode{flex:1;height:24px;background:repeating-linear-gradient(90deg,var(--graphite) 0 2px,transparent 2px 5px,var(--graphite) 5px 6px,transparent 6px 11px);opacity:.5}
+.stamp{width:90px;height:90px;border:2px solid var(--moss);border-radius:50%;position:relative;transform:rotate(-9deg);flex:0 0 auto;
+  display:grid;place-items:center;color:var(--moss);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-align:center;line-height:1.6;opacity:.9}
+.stamp::before{content:'';position:absolute;inset:5px;border:1px solid var(--moss);border-radius:50%}
+
+.facts{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);background:var(--snow2)}
+.fact{padding:15px clamp(14px,2vw,28px);border-right:1px solid var(--line)}
+.fact:last-child{border-right:none}
+.fact b{font-family:var(--disp);font-weight:800;font-size:clamp(19px,2vw,27px);display:block}
+.fact:nth-child(1) b{color:var(--bilberry)}.fact:nth-child(2) b{color:var(--graphite)}
+.fact:nth-child(3) b{color:var(--avocado)}.fact:nth-child(4) b{color:var(--moss)}
+.fact span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--stonet)}
+
+/* ---------- слайд 2 · цели ---------- */
+.s2-grid{flex:1;display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(16px,2.6vw,36px);min-height:0;align-items:stretch;overflow-y:auto}
+.paradox{background:var(--paper);border:1px solid var(--line2);border-left:4px solid var(--bilberry);padding:clamp(18px,2.4vw,28px);
+  display:flex;flex-direction:column;gap:13px;position:relative;overflow:hidden;transition:border-color .3s;cursor:pointer}
+.paradox:hover{border-left-color:var(--lingon)}
+.paradox::after{content:'−71°';position:absolute;right:-10px;bottom:-30px;font-family:var(--disp);font-weight:800;font-size:120px;color:rgba(74,90,133,.07);pointer-events:none}
+.g-label{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bilberry)}
+.paradox blockquote{font-family:var(--disp);font-weight:600;font-size:clamp(19px,2vw,27px);line-height:1.32}
+.paradox blockquote em{font-style:normal;color:var(--moss)}
+.paradox blockquote b{color:var(--lingon);font-weight:600}
+.paradox p{color:var(--mut);font-size:15.5px;line-height:1.6}
+.ptags{display:flex;flex-wrap:wrap;gap:7px}
+.ptag{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line2);color:var(--mut);background:var(--snow2)}
+.pnum{display:flex;align-items:baseline;gap:14px;margin-top:auto;padding-top:8px}
+.pnum b{font-family:var(--disp);font-weight:800;font-size:clamp(32px,3.3vw,46px);color:var(--bilberry)}
+.pnum span{font-family:var(--mono);font-size:12px;color:var(--stonet);letter-spacing:.1em;text-transform:uppercase;line-height:1.6}
+
+.goals{display:flex;flex-direction:column;gap:12px;min-height:0}
+.goal{flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(12px,1.6vw,22px);align-items:center;
+  background:var(--snow2);border:1px solid var(--line);padding:clamp(12px,1.6vh,18px) clamp(14px,1.8vw,24px);
+  transition:transform .3s ease,border-color .3s ease,background .3s ease;position:relative;overflow:hidden;cursor:pointer}
+.goal::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac);transform:scaleY(0);transform-origin:top;transition:transform .35s ease}
+.goal:hover{transform:translateX(7px);border-color:var(--ac);background:var(--paper)}
+.goal:hover::before{transform:scaleY(1)}
+.goal .num{font-family:var(--disp);font-weight:800;font-size:clamp(30px,3.1vw,46px);color:transparent;-webkit-text-stroke:1.5px var(--ac);transition:.3s;line-height:1}
+.goal:hover .num{color:var(--ac)}
+.goal h3{font-family:var(--disp);font-weight:600;font-size:clamp(15px,1.42vw,19px);margin-bottom:6px;line-height:1.3}
+.goal p{color:var(--mut);font-size:clamp(13.5px,1.12vw,15.5px);line-height:1.5}
+.goal .gcontent .ptags{margin-top:9px}
+.goal .arr{font-family:var(--mono);color:var(--faint);font-size:20px;transition:.3s;align-self:start;margin-top:4px}
+.goal:hover .arr{color:var(--ac);transform:translateX(4px)}
+.edit-hint{position:absolute;top:8px;right:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);opacity:0;transition:.25s}
+.goal:hover .edit-hint,.paradox:hover .edit-hint{opacity:1}
+.paradox .edit-hint{top:10px;right:14px}
+
+/* ---------- слайд 3 · база знаний (горизонтальная лента) ---------- */
+.kb-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kb-add{background:var(--moss);color:var(--snow);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;padding:11px 20px;transition:.25s;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.kb-add:hover{background:#3B4830;transform:translateY(-2px)}
+.kb-count{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+.kb-count b{color:var(--ink)}
+.kb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:stretch}
+.kb-scroll{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:6px 4px 12px;align-items:stretch;width:100%;scroll-behavior:smooth}
+.kb-scroll::-webkit-scrollbar{height:6px}.kb-scroll::-webkit-scrollbar-thumb{background:var(--stone2)}
+.kb-hcard{flex:0 0 332px;width:332px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--moss);
+  padding:16px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;position:relative;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;animation:pop .4s ease}
+.kb-hcard:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(70,78,62,.16);border-color:var(--line2)}
+.kb-hmeta{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--stonet)}
+.kb-htag{color:var(--moss);font-weight:700}
+.kb-hdot{width:5px;height:5px;background:var(--stone2);border-radius:50%}
+.kb-hcard h3{font-family:var(--disp);font-weight:800;font-size:18px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kb-sum{color:var(--mut);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kb-read{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--moss);text-transform:uppercase}
+.kb-del{position:absolute;top:10px;right:10px;width:28px;height:28px;background:var(--snow2);border:1px solid var(--line2);color:var(--mut);display:grid;place-items:center;font-size:13px;opacity:0;transition:.25s}
+.kb-hcard:hover .kb-del{opacity:1}
+.kb-del:hover{color:var(--lingon);border-color:var(--lingon)}
+.kb-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;background:var(--paper);border:1px solid var(--line2);color:var(--mut);display:grid;place-items:center;font-size:18px;z-index:3;transition:.25s;box-shadow:0 6px 16px rgba(70,78,62,.12)}
+.kb-nav:hover{border-color:var(--moss);color:var(--moss)}
+.kb-prev{left:0}.kb-next{right:0}
+.kb-empty{flex:1;display:grid;place-items:center;border:1px dashed var(--line2);font-family:var(--mono);font-size:13px;color:var(--stonet);letter-spacing:.08em}
+
+/* окно чтения записи */
+.reader-shade{position:fixed;inset:0;background:rgba(46,51,48,.5);z-index:47;opacity:0;visibility:hidden;transition:.3s}
+.reader-shade.open{opacity:1;visibility:visible}
+.reader{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%) scale(.96);width:min(760px,93vw);max-height:82vh;z-index:48;
+  background:var(--paper);border:1px solid var(--line2);border-top:4px solid var(--moss);display:flex;flex-direction:column;
+  box-shadow:0 30px 80px rgba(40,46,38,.34);opacity:0;visibility:hidden;transition:.32s cubic-bezier(.2,.8,.2,1)}
+.reader.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.reader-head{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.reader-meta{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stonet)}
+.reader-tag{color:var(--moss);font-weight:700}
+.rdot{width:5px;height:5px;background:var(--stone2);border-radius:50%}
+.reader-scroll{padding:22px 26px;overflow-y:auto;flex:1}
+.reader-scroll h2{font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.22;margin-bottom:16px}
+.reader-text{color:var(--mut);font-size:16px;line-height:1.72;white-space:pre-line}
+.reader-foot{padding:13px 22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+
+/* ---------- слайд 4 · куб ---------- */
+.stats3{display:flex;gap:10px;flex-wrap:wrap}
+.s3-grid{flex:1;display:grid;grid-template-columns:272px 1fr;gap:clamp(14px,2vw,26px);min-height:0}
+.s3-aside{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:4px;min-height:0}
+.s3-aside::-webkit-scrollbar{width:4px}.s3-aside::-webkit-scrollbar-thumb{background:var(--stone2)}
+.lg-block{background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.lg-block h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--stonet);margin-bottom:11px}
+.lrow{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--mut);padding:4px 0}
+.lrow .sw{width:14px;height:14px;flex:0 0 auto;border:1px solid rgba(46,51,48,.2)}
+.lrow b{color:var(--ink);font-weight:600}
+.hint-line{font-family:var(--mono);font-size:12px;color:var(--mut);line-height:1.95;letter-spacing:.03em}
+.hint-line b{color:var(--moss);font-weight:700}
+
+.stage{position:relative;border:1px solid var(--line2);overflow:hidden;user-select:none;min-height:0;
+  --sx:60px;--sy:60px;--sz:60px;--mx:104px;--my:84px;
+  background-color:var(--snow2);
+  background-image:linear-gradient(rgba(120,128,110,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(120,128,110,.13) 1px,transparent 1px);
+  background-size:26px 26px;perspective:1600px;perspective-origin:50% 42%}
+.stage::before,.stage::after{content:'';position:absolute;width:30px;height:30px;border:2px solid var(--stone2);pointer-events:none;z-index:4}
+.stage::before{top:10px;left:10px;border-right:none;border-bottom:none}
+.stage::after{bottom:46px;right:10px;border-left:none;border-top:none}
+.cube-rot{position:absolute;left:50%;top:calc(50% - 16px);width:0;height:0;transform-style:preserve-3d;
+  transform:scale3d(1,1,1) rotateX(-26deg) rotateY(36deg);transition:transform .95s cubic-bezier(.3,.8,.3,1)}
+.stage.open .cube-rot{transform:scale3d(1,1,1) rotateX(0deg) rotateY(0deg)}
+.vox{position:absolute;left:-28px;top:-28px;width:56px;height:56px;transform-style:preserve-3d;
+  transform:translate3d(calc(var(--gx)*var(--sx)),calc(var(--gy)*var(--sy)),calc(var(--gz)*var(--sz)));
+  transition:transform .95s cubic-bezier(.3,.8,.3,1)}
+.stage.open .vox{transform:translate3d(calc((var(--col) - 3)*var(--mx)),calc((var(--row) - 2.5)*var(--my)),0px)}
+.vox .face{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;transition:box-shadow .25s}
+.vox .f-front{transform:translateZ(28px);background:var(--ic,#FDFDF9);box-shadow:inset 0 0 0 1px rgba(70,78,62,.26),inset 0 4px 0 0 var(--pc,#999)}
+.vox .f-back{transform:rotateY(180deg) translateZ(28px);background:var(--stone)}
+.vox .f-right{transform:rotateY(90deg) translateZ(28px);background:#D3D7CB;box-shadow:inset 0 0 0 1px rgba(70,78,62,.14)}
+.vox .f-left{transform:rotateY(-90deg) translateZ(28px);background:#CBD0C2}
+.vox .f-top{transform:rotateX(90deg) translateZ(28px);background:var(--pc)}
+.vox .f-bottom{transform:rotateX(-90deg) translateZ(28px);background:var(--stone2)}
+.vox .f-front b{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--graphite)}
+.vox .f-front i{position:absolute;bottom:4px;right:6px;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700}
+.vox .f-top span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--snow)}
+.vox.hot .f-front{box-shadow:inset 0 0 0 2px var(--moss),inset 0 4px 0 0 var(--pc)}
+.vox.filled .f-front::after{content:'';position:absolute;top:8px;left:6px;width:6px;height:6px;background:var(--wood);border-radius:50%}
+.stage-status{position:absolute;left:0;right:0;bottom:0;z-index:5;background:rgba(251,251,247,.94);border-top:1px solid var(--line);
+  padding:10px 16px;font-family:var(--mono);font-size:12.5px;color:var(--mut);letter-spacing:.04em;display:flex;gap:14px;align-items:center}
+.stage-status .dot{width:7px;height:7px;background:var(--avocado);flex:0 0 auto}
+#cellStatus{color:var(--ink)}
+#cellStatus b{color:var(--moss)}
+
+/* ---------- редактор ---------- */
+.ed-shade{position:fixed;inset:0;background:rgba(46,51,48,.4);z-index:49;opacity:0;visibility:hidden;transition:.35s}
+.ed-shade.open{opacity:1;visibility:visible}
+.editor{position:fixed;top:var(--topH);bottom:var(--dockH);right:0;width:min(700px,96vw);z-index:50;background:var(--paper);border-left:1px solid var(--line2);
+  transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(70,78,62,.2)}
+.editor.open{transform:none}
+.ed-head{padding:18px 22px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ed-crumb{display:flex;flex-wrap:wrap;gap:6px}
+.cb{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);color:var(--mut);background:var(--snow2)}
+.cb .dot{width:8px;height:8px;display:inline-block}
+.ed-x{font-size:20px;color:var(--faint);line-height:1;transition:.25s;padding:4px}
+.ed-x:hover{color:var(--lingon)}
+.ed-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px 22px;min-height:0;overflow-y:auto}
+.ed-body label{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--stonet);display:block;margin-bottom:7px}
+.ed-field{display:flex;flex-direction:column}
+.ed-field.grow{flex:1;min-height:200px}
+.ed-input{width:100%;background:var(--snow);border:1px solid var(--line2);padding:12px 14px;font-family:var(--disp);font-weight:600;font-size:17px;outline:none;transition:.25s}
+.ed-text{width:100%;flex:1;min-height:160px;background:var(--snow);border:1px solid var(--line2);padding:13px 14px;font-size:15.5px;line-height:1.65;resize:none;outline:none;transition:.25s;color:var(--mut);font-family:var(--body)}
+.ed-input:focus,.ed-text:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(73,88,59,.12)}
+.ed-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#edStatus{font-family:var(--mono);font-size:12px;color:var(--stonet);letter-spacing:.06em;flex:1}
+#edStatus.ok{color:var(--moss)}
+.ed-count{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.ed-btn{font-family:var(--mono);font-size:13px;padding:9px 14px;border:1px solid var(--line2);color:var(--mut);background:var(--snow);transition:.22s}
+.ed-btn:hover{border-color:var(--moss);color:var(--moss)}
+.ed-btn.warn:hover{border-color:var(--lingon);color:var(--lingon)}
+.ed-btn.hide{display:none}
+
+/* ---------- слайд 5 · партнёры ---------- */
+.p-stats{display:flex;gap:12px;flex-wrap:wrap}
+.pstat{background:var(--paper);border:1px solid var(--line);padding:11px 18px;min-width:150px}
+.pstat b{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--graphite);display:block}
+.pstat span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--stonet)}
+.p-form{background:var(--paper);border:1px solid var(--line2);padding:16px 18px;display:grid;grid-template-columns:1.25fr .65fr 1.1fr auto;gap:12px;align-items:end;margin-bottom:14px}
+.p-form label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stonet);display:block;margin-bottom:6px}
+.p-form input{width:100%;background:var(--snow);border:1px solid var(--line2);padding:11px 12px;font-size:15px;outline:none;transition:.25s}
+.p-form input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(73,88,59,.12)}
+.p-add{background:var(--moss);color:var(--snow);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;padding:12px 20px;transition:.25s;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.p-add:hover{background:#3B4830;transform:translateY(-2px)}
+.p-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:12px;align-content:start;min-height:0;padding-right:4px;padding-bottom:8px}
+.p-grid::-webkit-scrollbar{width:4px}.p-grid::-webkit-scrollbar-thumb{background:var(--stone2)}
+.p-card{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--cc,var(--bilberry));padding:15px 16px;position:relative;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.p-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(70,78,62,.16);border-color:var(--cc,var(--bilberry))}
+.p-card h3{font-family:var(--disp);font-weight:600;font-size:15.5px;line-height:1.32;padding-right:24px;margin-bottom:10px}
+.p-card .area{font-family:var(--mono);font-weight:700;font-size:21px;color:var(--graphite)}
+.p-card .area small{font-size:12px;color:var(--stonet);font-weight:400;letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:2px}
+.p-card .dir{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--line2);color:var(--mut);background:var(--snow2)}
+.p-del{position:absolute;top:10px;right:10px;color:var(--faint);font-size:14px;opacity:0;transition:.25s;line-height:1}
+.p-card:hover .p-del{opacity:1}
+.p-del:hover{color:var(--lingon)}
+.p-empty{grid-column:1/-1;border:1px dashed var(--line2);padding:34px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--stonet);letter-spacing:.08em}
+.p-note{font-family:var(--mono);font-size:11.5px;color:var(--stonet);letter-spacing:.06em;margin-top:10px}
+
+/* ---------- слайд 6 · финансирование ---------- */
+.fin-body{flex:1;min-height:0;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;overflow:auto}
+.fin-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.fin-sum{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.fin-sum b{font-family:var(--disp);font-weight:800;font-size:18px;color:var(--graphite)}
+.year-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.year-strip::-webkit-scrollbar{height:4px}.year-strip::-webkit-scrollbar-thumb{background:var(--stone2)}
+.ybtn{flex:0 0 auto;font-family:var(--mono);font-size:13px;padding:7px 12px;border:1px solid var(--line2);color:var(--mut);background:var(--paper);transition:.2s}
+.ybtn:hover{border-color:var(--moss);color:var(--ink)}
+.ybtn.on{background:var(--moss);color:var(--snow);border-color:var(--moss);font-weight:700}
+.fin-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fin-card{background:var(--paper);border:1px solid var(--line);padding:13px 16px;display:flex;flex-direction:column;gap:7px}
+.fin-card[data-m="total"]{grid-column:1/-1;border-top:3px solid var(--graphite)}
+.fin-card[data-m="state"]{border-left:3px solid var(--moss)}
+.fin-card[data-m="federal"]{border-left:3px solid var(--bilberry)}
+.fin-card[data-m="extra"]{border-left:3px solid var(--wood)}
+.fin-card[data-m="income"]{border-left:3px solid var(--lingon)}
+.fin-clabel{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stonet)}
+.fin-cval{display:flex;align-items:baseline;gap:8px}
+.fin-in{width:100%;background:transparent;border:none;border-bottom:2px solid var(--line2);font-family:var(--disp);font-weight:800;font-size:26px;color:var(--graphite);padding:2px 0;outline:none}
+.fin-in:focus{border-bottom-color:var(--moss)}
+.fin-unit{font-family:var(--mono);font-size:11px;color:var(--stonet);white-space:nowrap}
+.fin-csub{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.fin-right{display:flex;flex-direction:column;min-width:0;min-height:300px}
+.fin-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
+.fin-leg span{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+.fin-leg i{width:14px;height:3px;display:inline-block}
+.fin-chart{position:relative;flex:1;min-height:240px;background:var(--paper);border:1px solid var(--line)}
+.fin-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.fin-tip{position:absolute;background:var(--paper);border:1px solid var(--line2);padding:9px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--mut);box-shadow:0 10px 26px rgba(70,78,62,.2);pointer-events:none;opacity:0;transition:opacity .15s;min-width:176px;z-index:3}
+.fin-tip b{color:var(--ink)}.fin-tip.show{opacity:1}
+
+/* ---------- слайд 7 · этапы ---------- */
+.stg-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.stg-scroll{overflow-x:auto;padding:8px 4px 14px}
+.stg-scroll::-webkit-scrollbar{height:6px}.stg-scroll::-webkit-scrollbar-thumb{background:var(--stone2)}
+.stg-track{display:flex;min-width:max-content}
+.stg-pin{flex:0 0 172px;width:172px;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:0 6px}
+.stg-date{font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.06em;margin-bottom:10px;text-align:center}
+.stg-axis{position:relative;width:100%;height:30px;display:grid;place-items:center}
+.stg-axis::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:var(--stone2)}
+.stg-dot{position:relative;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--stone2);transition:.25s;z-index:1}
+.stg-pin:hover .stg-dot{border-color:var(--moss)}
+.stg-pin.on .stg-dot{background:var(--moss);border-color:var(--moss);box-shadow:0 0 0 5px rgba(73,88,59,.16)}
+.stg-mini{margin-top:10px;font-family:var(--disp);font-weight:600;font-size:13.5px;color:var(--mut);text-align:center;line-height:1.3;max-width:150px}
+.stg-pin.on .stg-mini{color:var(--ink)}
+.stg-detail{background:var(--paper);border:1px solid var(--line2);border-top:4px solid var(--avocado);padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stg-detail .full{grid-column:1/-1}
+.stg-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.stg-empty{flex:1;display:grid;place-items:center;border:1px dashed var(--line2);font-family:var(--mono);font-size:13px;color:var(--stonet)}
+
+/* ---------- слайд 8 · канбан ---------- */
+.kan-board{flex:1;min-height:0;display:flex;gap:14px;overflow-x:auto;padding:4px 4px 10px;align-items:stretch}
+.kan-board::-webkit-scrollbar{height:6px}.kan-board::-webkit-scrollbar-thumb{background:var(--stone2)}
+.kcol{flex:0 0 300px;width:300px;background:var(--snow2);border:1px solid var(--line);display:flex;flex-direction:column;max-height:100%}
+.kcol-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.kcol-title{flex:1;background:transparent;border:none;font-family:var(--disp);font-weight:800;font-size:15px;outline:none;padding:2px 0;min-width:0}
+.kcol-title:focus{color:var(--moss)}
+.kcol-count{font-family:var(--mono);font-size:12px;color:var(--stonet)}
+.kcol-add{font-family:var(--mono);font-size:12px;color:var(--moss);padding:4px 8px;border:1px solid var(--line2)}
+.kcol-add:hover{background:var(--moss);color:var(--snow);border-color:var(--moss)}
+.kcol-body{padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;min-height:60px}
+.kcol-body::-webkit-scrollbar{width:4px}.kcol-body::-webkit-scrollbar-thumb{background:var(--stone2)}
+.kcol-body.over{background:var(--past-moss)}
+.kan-card{background:var(--snow);border:1px solid var(--line2);border-left:3px solid var(--avocado);padding:10px 12px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .2s}
+.kan-card.dragging{opacity:.4}
+.kan-top{display:flex;align-items:center;gap:8px}
+.kan-grip{cursor:grab;color:var(--faint);font-size:13px;letter-spacing:-2px;user-select:none;line-height:1}
+.kan-del{margin-left:auto;color:var(--faint);font-size:13px;line-height:1}
+.kan-del:hover{color:var(--lingon)}
+.kin{width:100%;background:var(--paper);border:1px solid var(--line);padding:7px 9px;font-size:14.5px;font-family:var(--disp);font-weight:600;outline:none}
+.kin:focus,.kta:focus,.kdate:focus{border-color:var(--moss)}
+.kdate{width:100%;background:var(--paper);border:1px solid var(--line);padding:6px 9px;font-family:var(--mono);font-size:12px;color:var(--mut);outline:none}
+.kta{width:100%;background:var(--paper);border:1px solid var(--line);padding:7px 9px;font-size:13.5px;line-height:1.5;resize:vertical;min-height:48px;outline:none;color:var(--mut)}
+.kan-addcol{flex:0 0 220px;border:1px dashed var(--line2);display:grid;place-items:center;color:var(--stonet);font-family:var(--mono);font-size:13px;letter-spacing:.1em;min-height:120px;text-align:center;padding:10px}
+.kan-addcol:hover{border-color:var(--moss);color:var(--moss)}
+
+/* ---------- док ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;height:var(--dockH);z-index:40;background:var(--paper);border-top:1px solid var(--line2);
+  display:flex;align-items:center;gap:2px;padding:0 clamp(8px,1.4vw,20px)}
+.tab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--stonet);padding:9px 11px;position:relative;transition:color .25s;text-transform:uppercase;white-space:nowrap}
+.tab b{color:inherit;font-weight:700;margin-right:6px}
+.tab::after{content:'';position:absolute;top:-1px;left:11px;right:11px;height:3px;background:var(--moss);transform:scaleX(0);transition:transform .3s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink)}
+.tab.on::after{transform:scaleX(1)}
+.dock .sp{flex:1}
+.counter{font-family:var(--mono);font-size:13px;color:var(--mut);letter-spacing:.18em;margin-right:12px}
+.counter b{color:var(--moss)}
+.nav-btn{width:40px;height:40px;border:1px solid var(--line2);color:var(--mut);display:grid;place-items:center;font-size:18px;background:var(--snow);transition:.25s}
+.nav-btn:hover:not(:disabled){border-color:var(--moss);color:var(--moss)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+
+@media (max-width:1100px){
+  .s1-body,.s2-grid,.s3-grid{grid-template-columns:1fr}
+  .s1-body{overflow-y:auto;align-items:start;gap:22px}
+  .passport{max-width:540px}
+  .s2-grid,.s3-grid{overflow-y:auto}
+  .stage{min-height:48vh;--sx:52px;--sy:52px;--sz:52px;--mx:78px;--my:70px}
+  .tab span{display:none}
+  .top-right .bank{display:none}
+  .p-form{grid-template-columns:1fr 1fr}
+  .p-add{grid-column:1/-1}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact{border-bottom:1px solid var(--line)}
+  .fin-body{grid-template-columns:1fr}
+  .stg-detail{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 200 200">
+    <path d="M100 14 L174 57 L174 143 L100 186 L26 143 L26 57 Z" fill="none" stroke="#0E3A47" stroke-width="9" stroke-linejoin="round"/>
+    <g fill="none" stroke="#0E3A47" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M70 160 L130 160"/>
+      <path d="M100 160 L100 110"/>
+      <path d="M100 140 C92 131 84 122 76 112"/>
+      <path d="M100 140 C108 131 116 122 124 112"/>
+      <path d="M100 88 C95 80 92 76 90 72"/>
+      <path d="M90 72 C88 62 85 54 82 47"/>
+      <path d="M90 72 C80 66 68 62 57 59"/>
+      <path d="M100 88 C105 80 108 76 110 72"/>
+      <path d="M110 72 C112 62 115 54 118 47"/>
+      <path d="M110 72 C120 66 132 62 143 59"/>
+    </g>
+    <g stroke="#0E3A47" stroke-width="5">
+      <circle cx="82" cy="46" r="9" fill="#8FB83A"/>
+      <circle cx="56" cy="58" r="9" fill="#8FB83A"/>
+      <circle cx="118" cy="46" r="9" fill="#8FB83A"/>
+      <circle cx="144" cy="58" r="9" fill="#8FB83A"/>
+      <circle cx="76" cy="111" r="9" fill="#8FB83A"/>
+      <circle cx="124" cy="111" r="9" fill="#8FB83A"/>
+    </g>
+    <circle cx="100" cy="98" r="11" fill="#E8843C"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo-svg mark"><use href="#logo"/></svg>
+    <div><b>АгроБиоТехноПарк</b><span>Республика Саха (Якутия)</span></div>
+  </div>
+  <div class="top-right">
+    <span class="bank">АКБ «Алмазэргиэнбанк» (АО) · Департамент инвестиционных проектов</span><br>
+    <em>Якутск</em> · 2026 · для руководства
+  </div>
+</header>
+<div class="prog" id="prog"></div>
+
+<main id="deck">
+
+  <!-- 01 ТИТУЛ -->
+  <section class="slide s1 active" data-i="0">
+    <div class="s1-body">
+      <div>
+        <svg class="logo-svg brandmark rv" style="--d:.02s"><use href="#logo"/></svg>
+        <div class="kicker rv" style="--d:.08s"><i></i>Инвестиционная презентация · концепция проекта</div>
+        <h1 class="mega">
+          <div class="rv" style="--d:.14s">АГРО</div>
+          <div class="rv" style="--d:.22s"><span class="h-moss">БИО</span></div>
+          <div class="rv" style="--d:.3s">ТЕХНО</div>
+          <div class="rv" style="--d:.38s"><span class="h-wood">ПАРК</span><span class="reg">РС(Я)</span></div>
+        </h1>
+        <p class="lead rv" style="--d:.48s">Концепция Агробиотехнопарка в Республике Саха (Якутия) — <b>криотехнологическая платформа</b> продовольственной независимости, арктической науки и нового качества жизни на Севере.</p>
+        <div class="s1-chips rv" style="--d:.58s">
+          <span class="chip"><b>42</b> задачи</span>
+          <span class="chip"><b>7</b> контуров цивилизации</span>
+          <span class="chip"><b>2</b> отрасли</span>
+          <span class="chip"><b>3</b> инновационных постулата</span>
+        </div>
+      </div>
+      <aside class="passport rv" style="--d:.3s">
+        <h3>Паспорт проекта</h3>
+        <dl>
+          <div class="pr"><dt>Название</dt><dd>Концепция Агробиотехнопарка в Республике Саха (Якутия)</dd></div>
+          <div class="pr"><dt>Подготовили</dt><dd>Департамент инвестиционных проектов <em>АКБ «Алмазэргиэнбанк» (АО)</em></dd></div>
+          <div class="pr"><dt>Локация</dt><dd>Республика Саха (Якутия), Арктическая зона РФ</dd></div>
+          <div class="pr"><dt>Климат</dt><dd>Рекорд холода <em>−71,2 °C</em> · вечная мерзлота до 1 370 м</dd></div>
+          <div class="pr"><dt>Формат</dt><dd>Презентация для руководства · 8 разделов</dd></div>
+          <div class="pr"><dt>Ядро</dt><dd>Куб задач <em>7 × 2 × 3 = 42</em> · кликабельные карточки</dd></div>
+        </dl>
+        <div class="p-foot">
+          <div style="flex:1">
+            <div class="barcode"></div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--stonet);letter-spacing:.12em;margin-top:6px">
+              <span>ABTP-RSYA-2026</span><span>62.03° N · 129.67° E</span>
+            </div>
+          </div>
+          <div class="stamp">ЯКУТСК<br>· 2026 ·<br>РС(Я)</div>
+        </div>
+      </aside>
+    </div>
+    <div class="facts rv" style="--d:.5s">
+      <div class="fact"><b>−71,2 °C</b><span>полюс холода · Оймякон</span></div>
+      <div class="fact"><b>1 370 м</b><span>толщина вечной мерзлоты</span></div>
+      <div class="fact"><b>7 × 2 × 3</b><span>куб задач проекта</span></div>
+      <div class="fact"><b>100 %</b><span>цель самообеспечения</span></div>
+    </div>
+  </section>
+
+  <!-- 02 ЦЕЛИ -->
+  <section class="slide s2" data-i="1">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">02 · Стратегические цели</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">От парадокса Севера —<br>к криотехнологической концепции</h2>
+        <div class="stats3 rv" style="--d:.2s">
+          <span class="chip"><b>4</b> цели · клик = редактировать</span>
+          <span class="chip">горизонт <b>2026 → 2040</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="s2-grid">
+      <div class="paradox rv" style="--d:.2s" data-gid="0">
+        <span class="edit-hint">✎ редактировать</span>
+        <div class="g-label" data-gf="label">Цель 01 · Изменить парадокс Севера</div>
+        <blockquote data-gf="quote">«Холод продлевает жизнь <em>клеткам</em> — но сокращает жизнь <b>людям</b>».</blockquote>
+        <p data-gf="body">Криобиология доказала: при низких температурах биологическое время почти останавливается. При этом население Арктической зоны имеет одну из худших в стране ожидаемую продолжительность здоровой жизни. Север должен продлевать жизнь людям.</p>
+        <div class="ptags" data-gtags></div>
+        <div class="pnum"><b>−71,2 °C</b><span>биологическое время<br>почти останавливается</span></div>
+      </div>
+      <div class="goals">
+        <div class="goal rv" style="--d:.28s;--ac:var(--avocado)" data-gid="1">
+          <span class="edit-hint">✎</span>
+          <div class="num">02</div>
+          <div class="gcontent"><h3 data-gf="title">100% самообеспечение продуктами питания РС(Я)</h3><p data-gf="body">Собственная продовольственная база республики — от поля и фермы до прилавка, круглый год.</p><div class="ptags" data-gtags></div></div>
+          <div class="arr">→</div>
+        </div>
+        <div class="goal rv" style="--d:.38s;--ac:var(--moss)" data-gid="2">
+          <span class="edit-hint">✎</span>
+          <div class="num">03</div>
+          <div class="gcontent"><h3 data-gf="title">Наука Севера должна жить на Севере</h3><p data-gf="body">Один из сильнейших биотехнологических институтов по изучению Севера и Арктики в мире. Синергия науки и реального сектора.</p><div class="ptags" data-gtags></div></div>
+          <div class="arr">→</div>
+        </div>
+        <div class="goal rv" style="--d:.48s;--ac:var(--bilberry)" data-gid="3">
+          <span class="edit-hint">✎</span>
+          <div class="num">04</div>
+          <div class="gcontent"><h3 data-gf="title">Циркумполярная криотехнологическая цивилизация</h3><p data-gf="body">Движение, которое вознесёт Север и Арктику: извлечь максимум пользы от жизни на Севере и доказать это всему миру.</p><div class="ptags" data-gtags></div></div>
+          <div class="arr">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 БАЗА ЗНАНИЙ -->
+  <section class="slide skb" data-i="2">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">03 · База знаний</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">Что мы узнали: лента заметок проекта</h2>
+        <div class="kb-bar rv" style="--d:.2s">
+          <span class="kb-count"><b id="kbCount">0</b> записей</span>
+          <button class="kb-add" id="kbAdd">+ НОВАЯ ЗАПИСЬ</button>
+        </div>
+      </div>
+    </div>
+    <div class="kb-stage rv" style="--d:.28s">
+      <button class="kb-nav kb-prev" id="kbPrev" title="Назад">‹</button>
+      <div class="kb-scroll" id="kbScroll"></div>
+      <button class="kb-nav kb-next" id="kbNext" title="Вперёд">›</button>
+    </div>
+  </section>
+
+  <!-- 04 КУБ -->
+  <section class="slide s3" data-i="3">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">04 · Основные направления проекта</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">Куб задач: 7 контуров × 2 отрасли × 3 постулата</h2>
+        <div class="stats3 rv" style="--d:.2s">
+          <span class="chip"><b>42</b> задачи</span>
+          <span class="chip"><b>7</b> контуров</span>
+          <span class="chip"><b>2</b> отрасли</span>
+          <span class="chip"><b>3</b> постулата</span>
+        </div>
+      </div>
+    </div>
+    <div class="s3-grid">
+      <aside class="s3-aside rv" style="--d:.25s">
+        <div class="lg-block">
+          <h4>Постулаты · полоска на фасаде</h4>
+          <div class="lrow"><span class="sw" style="background:#4A5A85"></span><b>ИИ</b> — искусственный интеллект</div>
+          <div class="lrow"><span class="sw" style="background:#7C8F4F"></span><b>АТ</b> — автономные технологии</div>
+          <div class="lrow"><span class="sw" style="background:#3A4042"></span><b>ЦП</b> — цифровые платформы</div>
+        </div>
+        <div class="lg-block">
+          <h4>Отрасли · фон ячейки (пастель)</h4>
+          <div class="lrow"><span class="sw" style="background:#EADFCF"></span><b>Ж</b> — животноводство (коричневый)</div>
+          <div class="lrow"><span class="sw" style="background:#DCE7CD"></span><b>Р</b> — растениеводство (зелёный)</div>
+        </div>
+        <div class="lg-block">
+          <h4>Контуры концепции · номер</h4>
+          <div class="lrow" style="font-size:13.5px;line-height:1.85">1 Энергия · 2 Пища · 3 Материалы<br>4 Знание · 5 Здоровье<br>6 Право и экономика · 7 Смысл</div>
+        </div>
+        <div class="lg-block">
+          <h4>Как читать куб</h4>
+          <p class="hint-line"><b>наведите курсор</b> — куб перекладывается в сетку 6 × 7, видны все 42 задачи<br><b>клик по ячейке</b> — карточка задачи с редактором<br><b>точка на фасаде</b> — карточка уже заполнена</p>
+        </div>
+      </aside>
+      <div class="stage rv" id="stage" style="--d:.3s">
+        <div class="cube-rot" id="cubeRot"></div>
+        <div class="stage-status"><span class="dot"></span><span id="cellStatus">Наведите курсор — куб раскроется в сетку 6 × 7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ПАРТНЁРЫ -->
+  <section class="slide s4" data-i="4">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">05 · Инфраструктура</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">Партнёры и резиденты парка</h2>
+        <div class="p-stats rv" style="--d:.2s">
+          <div class="pstat"><b id="stCount">0</b><span>партнёров</span></div>
+          <div class="pstat"><b id="stArea">0 га</b><span>заявленная площадь</span></div>
+          <div class="pstat"><b id="stDir">0</b><span>направлений</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="p-form rv" id="pForm" style="--d:.25s" autocomplete="off">
+      <div><label>Название партнёра</label><input type="text" id="pName" placeholder="Например: Агрохолдинг «Туймаада»" required></div>
+      <div><label>Площадь</label><input type="text" id="pArea" placeholder="Например: 240 га"></div>
+      <div><label>Направление деятельности</label><input type="text" id="pDir" list="dirList" placeholder="Выберите или впишите" required>
+        <datalist id="dirList">
+          <option value="КРС"><option value="Оленеводство"><option value="Лошади"><option value="Птица, яичное производство"><option value="Молокопроизводство"><option value="Рыбоводство"><option value="Дичь и пушнина"><option value="Картофель"><option value="Овощи открытого грунта"><option value="Овощи закрытого грунта"><option value="Дикоросы"><option value="Леспроизводство"><option value="Кормовые культуры"><option value="Энергетика"><option value="Логистика и хранение"><option value="Наука и биотехнологии">
+        </datalist>
+      </div>
+      <button type="submit" class="p-add">+ ДОБАВИТЬ ПАРТНЁРА</button>
+    </form>
+    <div class="p-grid rv" id="pGrid" style="--d:.32s"></div>
+    <div class="p-note rv" style="--d:.4s">Карточка партнёра: название · площадь · направление деятельности. Данные сохраняются локально в браузере.</div>
+  </section>
+
+  <!-- 06 ФИНАНСИРОВАНИЕ -->
+  <section class="slide sfin" data-i="5">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">06 · Финансирование</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">Бюджет проекта по годам, млн ₽</h2>
+        <div class="stats3 rv" style="--d:.2s"><span class="chip">выберите год и впишите план · правки сохраняются</span></div>
+      </div>
+    </div>
+    <div class="fin-body rv" style="--d:.25s">
+      <div class="fin-left">
+        <div class="fin-sum">Суммарно 2026–2040: <b id="finSum">0</b> млн ₽</div>
+        <div class="year-strip" id="yearStrip"></div>
+        <div class="fin-cards" id="finCards"></div>
+      </div>
+      <div class="fin-right">
+        <div class="fin-leg" id="finLeg"></div>
+        <div class="fin-chart" id="finChart"><div class="fin-tip" id="finTip"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ЭТАПЫ -->
+  <section class="slide sstg" data-i="6">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">07 · Этапы реализации</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">Календарь событий проекта</h2>
+        <div class="stats3 rv" style="--d:.2s"><button class="kb-add" id="stgAdd">+ СОБЫТИЕ</button></div>
+      </div>
+    </div>
+    <div class="stg-body rv" style="--d:.25s">
+      <div class="stg-scroll"><div class="stg-track" id="stgTrack"></div></div>
+      <div id="stgDetail"></div>
+    </div>
+  </section>
+
+  <!-- 08 ДАЛЬНЕЙШИЕ ДЕЙСТВИЯ -->
+  <section class="slide skan" data-i="7">
+    <div class="sec-head">
+      <div class="sec-tag rv" style="--d:.05s">08 · Дальнейшие действия</div>
+      <div class="row">
+        <h2 class="sec-title rv" style="--d:.12s">Канбан задач проекта</h2>
+        <div class="stats3 rv" style="--d:.2s"><span class="chip">перетаскивайте карточки между колонками</span></div>
+      </div>
+    </div>
+    <div class="kan-board rv" id="kanBoard" style="--d:.25s"></div>
+  </section>
+</main>
+
+<!-- редактор -->
+<div class="ed-shade" id="edShade"></div>
+<aside class="editor" id="editor">
+  <div class="ed-head">
+    <div class="ed-crumb" id="edCrumb"></div>
+    <button class="ed-x" id="edClose" title="Закрыть">✕</button>
+  </div>
+  <div class="ed-body" id="edBody"></div>
+  <div class="ed-foot">
+    <span id="edStatus">—</span>
+    <span class="ed-count" id="edCount"></span>
+    <button class="ed-btn" id="edPrev">‹ пред.</button>
+    <button class="ed-btn" id="edNext">след. ›</button>
+    <button class="ed-btn warn" id="edReset">сброс</button>
+  </div>
+</aside>
+
+<!-- окно чтения записи базы знаний -->
+<div class="reader-shade" id="readerShade"></div>
+<div class="reader" id="reader">
+  <div class="reader-head">
+    <div class="reader-meta"><span class="reader-tag"></span><span class="rdot"></span><span class="reader-date"></span></div>
+    <button class="ed-x" id="readerClose">✕</button>
+  </div>
+  <div class="reader-scroll"><h2></h2><div class="reader-text"></div></div>
+  <div class="reader-foot">
+    <button class="ed-btn" id="readerEdit">✎ редактировать</button>
+    <button class="ed-btn warn" id="readerDel">удалить</button>
+    <span style="flex:1"></span>
+    <button class="ed-btn" id="readerCloseBtn">закрыть</button>
+  </div>
+</div>
+
+<nav class="dock">
+  <button class="tab on" data-s="0"><b>01</b><span>Титул</span></button>
+  <button class="tab" data-s="1"><b>02</b><span>Цели</span></button>
+  <button class="tab" data-s="2"><b>03</b><span>База знаний</span></button>
+  <button class="tab" data-s="3"><b>04</b><span>Куб · 42</span></button>
+  <button class="tab" data-s="4"><b>05</b><span>Партнёры</span></button>
+  <button class="tab" data-s="5"><b>06</b><span>Финансы</span></button>
+  <button class="tab" data-s="6"><b>07</b><span>Этапы</span></button>
+  <button class="tab" data-s="7"><b>08</b><span>Действия</span></button>
+  <div class="sp"></div>
+  <span class="counter" id="counter"><b>01</b> / 08</span>
+  <button class="nav-btn" id="prevS" title="Назад">←</button>
+  <button class="nav-btn" id="nextS" title="Вперёд">→</button>
+</nav>
+
+<script>
+(function(){
+'use strict';
+/* ============ утилиты ============ */
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pad(n){return (n<10?'0':'')+n;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmtNum(n){return (Number(n)||0).toLocaleString('ru-RU');}
+function fmtDate(s){var p=String(s||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:(s||'');}
+var TODAY='2026-07-27';
+
+/* ============ данные куба ============ */
+var POSTS=[{n:'Искусственный интеллект',s:'ИИ',c:'#4A5A85'},
+           {n:'Автономные технологии',s:'АТ',c:'#7C8F4F'},
+           {n:'Цифровые платформы',s:'ЦП',c:'#3A4042'}];
+var INDS=[{n:'Животноводство',s:'Ж',c:'#8A6A4C',past:'#EADFCF'},
+          {n:'Растениеводство',s:'Р',c:'#49583B',past:'#DCE7CD'}];
+var TASKS=[{sh:'Энергия',f:'Энергия — своя, не привозная'},
+           {sh:'Пища',f:'Пища — воспроизводимая на месте'},
+           {sh:'Материалы',f:'Материалы из локального сырья'},
+           {sh:'Знание и наука',f:'Знание, наука — свои кадры'},
+           {sh:'Здоровье',f:'Здоровье — своя медицина, своё долголетие'},
+           {sh:'Право и экономика',f:'Право и экономика'},
+           {sh:'Смысл, культурный код',f:'Смысл, культурный код'}];
+var NT=7,NI=2,NP=3,TOTAL=42;
+function cellOf(idx){var t=Math.floor(idx/6),i=Math.floor((idx%6)/3),p=idx%3;return{t:t,i:i,p:p};}
+function defTitle(idx){var c=cellOf(idx);return POSTS[c.p].s+' · '+INDS[c.i].s+' · '+(c.t+1)+'. '+TASKS[c.t].sh;}
+function defBody(idx){var c=cellOf(idx);return 'Постулат: '+POSTS[c.p].n+'\nОтрасль: '+INDS[c.i].n+'\nКонтур '+(c.t+1)+': '+TASKS[c.t].f+'\n\nРешение: опишите задачу, технологию, ожидаемый эффект и ответственного…';}
+var cellData=lsGet('abtp_cells_v1')||{};
+var goalData=lsGet('abtp_goals_v1')||{};
+var GOAL_LABELS={label:'Метка цели',quote:'Цитата',title:'Заголовок',body:'Содержание'};
+var GOAL_ORDER={0:['label','quote','body'],1:['title','body'],2:['title','body'],3:['title','body']};
+var GOAL_DEFAULT_TAGS={0:['Дефицит витамина D','Сердечно-сосудистая патология','Нарушенные циркадные ритмы','Травматизм','Алкоголь','Поздняя диагностика']};
+
+/* ============ навигация ============ */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+var tabs=[].slice.call(document.querySelectorAll('.tab')),counter=document.getElementById('counter'),
+    prog=document.getElementById('prog'),prevB=document.getElementById('prevS'),nextB=document.getElementById('nextS');
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));cur=i;
+  slides.forEach(function(s,q){s.classList.toggle('active',q===i);});
+  tabs.forEach(function(t,q){t.classList.toggle('on',q===i);});
+  counter.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(slides.length);
+  prog.style.width=((i+1)/slides.length*100)+'%';
+  prevB.disabled=(i===0);nextB.disabled=(i===slides.length-1);
+  if(editorOpen)closeEditor();if(readerOpen)closeReader();
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){go(+t.dataset.s);});});
+prevB.addEventListener('click',function(){go(cur-1);});
+nextB.addEventListener('click',function(){go(cur+1);});
+addEventListener('keydown',function(e){
+  if(readerOpen){if(e.key==='Escape')closeReader();return;}
+  if(editorOpen){
+    if(e.key==='Escape')closeEditor();
+    if(e.key==='ArrowRight'){e.preventDefault();navEditor(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();navEditor(-1);}
+    return;}
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+});
+var tx0=null;
+document.getElementById('deck').addEventListener('touchstart',function(e){tx0=e.touches[0].clientX;},{passive:true});
+document.getElementById('deck').addEventListener('touchend',function(e){if(tx0===null)return;
+  var dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx0=null;},{passive:true});
+go(0);
+
+/* ============ куб 42 ============ */
+var stage=document.getElementById('stage'),rot=document.getElementById('cubeRot'),
+    statusEl=document.getElementById('cellStatus'),statusDefault=statusEl.textContent;
+var voxels=[];
+for(var idx=0;idx<TOTAL;idx++){
+  (function(idx){
+    var c=cellOf(idx),v=document.createElement('div');
+    v.className='vox';v.dataset.idx=idx;
+    v.style.setProperty('--gx',(c.p-(NP-1)/2));
+    v.style.setProperty('--gy',(c.i-(NI-1)/2));
+    v.style.setProperty('--gz',(c.t-(NT-1)/2));
+    v.style.setProperty('--row',(c.i*NP+c.p));
+    v.style.setProperty('--col',c.t);
+    v.style.setProperty('--pc',POSTS[c.p].c);
+    v.style.setProperty('--ic',INDS[c.i].past);
+    ['f-front','f-back','f-right','f-left','f-top','f-bottom'].forEach(function(f){
+      var d=document.createElement('div');d.className='face '+f;v.appendChild(d);});
+    v.querySelector('.f-front').innerHTML='<b>'+(c.t+1)+'</b><i style="color:'+INDS[c.i].c+'">'+INDS[c.i].s+'</i>';
+    v.querySelector('.f-top').innerHTML='<span>'+POSTS[c.p].s+'</span>';
+    if(cellData[idx])v.classList.add('filled');
+    v.addEventListener('mouseenter',function(){v.classList.add('hot');
+      statusEl.innerHTML='Контур <b>'+(c.t+1)+'. '+TASKS[c.t].f+'</b> — '+INDS[c.i].n+' · '+POSTS[c.p].n;});
+    v.addEventListener('mouseleave',function(){v.classList.remove('hot');statusEl.textContent=statusDefault;});
+    v.addEventListener('click',function(){openEditor('cell',idx);});
+    rot.appendChild(v);voxels.push(v);
+  })(idx);
+}
+stage.addEventListener('mouseenter',function(){stage.classList.add('open');});
+stage.addEventListener('mouseleave',function(){stage.classList.remove('open');});
+stage.addEventListener('click',function(e){if(!e.target.closest('.vox'))stage.classList.toggle('open');});
+
+/* ============ цели ============ */
+var goalEls=[].slice.call(document.querySelectorAll('[data-gid]'));
+var goalDefaults={};
+goalEls.forEach(function(el){var gid=+el.dataset.gid;goalDefaults[gid]={};
+  (GOAL_ORDER[gid]||[]).forEach(function(gf){var node=el.querySelector('[data-gf="'+gf+'"]');
+    if(node)goalDefaults[gid][gf]=node.innerHTML;});});
+function applyGoal(gid){var el=goalEls.find(function(x){return +x.dataset.gid===gid;});if(!el)return;
+  var saved=goalData[gid]||{};
+  (GOAL_ORDER[gid]||[]).forEach(function(gf){var node=el.querySelector('[data-gf="'+gf+'"]');if(!node)return;
+    if(saved[gf]!==undefined)node.textContent=saved[gf];
+    else node.innerHTML=goalDefaults[gid][gf];});
+  var tc=el.querySelector('[data-gtags]');
+  if(tc){var tags=(saved.tags!==undefined&&Array.isArray(saved.tags))?saved.tags:(GOAL_DEFAULT_TAGS[gid]||[]);
+    tc.innerHTML='';
+    if(tags.length){tags.forEach(function(t){var s=document.createElement('span');s.className='ptag';s.textContent=t;tc.appendChild(s);});tc.style.display='';}
+    else tc.style.display='none';}}
+goalEls.forEach(function(el){var gid=+el.dataset.gid;applyGoal(gid);
+  el.addEventListener('click',function(){openEditor('goal',gid);});});
+
+/* ============ база знаний ============ */
+var kbData=lsGet('abtp_kb_v1');
+if(!kbData)kbData=[
+  {id:1,title:'Криобиология и парадокс Севера',tag:'Наука',date:'12.07.2026',
+   summary:'Холод как ресурс: при экстремальных температурах метаболизм клеток замирает — основа криоконсервации и биотехнологий.',
+   body:'При температурах ниже −40 °C метаболизм клеток практически замирает — это основа криоконсервации. Задача парка: превратить холод из фактора риска в ресурс долголетия и биотехнологий (хранение биоматериала, ферментация, стабилизация вакцин). Криобиология даёт Северу уникальное конкурентное преимущество, которого нет у тёплых регионов.'},
+  {id:2,title:'Вертикальные фермы на вечной мерзлоте',tag:'Растениеводство',date:'19.07.2026',
+   summary:'Закрытый грунт с фитосветом даёт 6–9 урожаев зелени в год независимо от полярной ночи.',
+   body:'Закрытый грунт с фитосветом и рециркуляцией воды даёт 6–9 урожаев зелени в год независимо от полярной ночи. Тепловые контуры интегрируются с локальной энергетикой, чтобы не зависеть от привозного топлива. Это ключ к круглогодичному самообеспечению республики свежей продукцией.'},
+  {id:3,title:'Геном якутской лошади и оленя',tag:'Животноводство',date:'24.07.2026',
+   summary:'Локальные породы несут уникальные адаптации к холоду — основа селекции и криобиологии репродукции.',
+   body:'Локальные породы несут уникальные адаптации к экстремальному холоду. Их изучение на Севере — основа селекции, криобиологии репродукции и экспорта генетических ресурсов Арктики. Наука о этих породах должна жить там, где эти породы живут.'}
+];
+var kbScroll=document.getElementById('kbScroll');
+function renderKB(){
+  kbScroll.innerHTML='';
+  document.getElementById('kbCount').textContent=kbData.length;
+  if(!kbData.length){kbScroll.innerHTML='<div class="kb-empty">Записей пока нет — нажмите «+ Новая запись»</div>';return;}
+  kbData.forEach(function(card,pos){
+    var el=document.createElement('article');el.className='kb-hcard';
+    el.innerHTML='<button class="kb-del" title="Удалить">✕</button>'+
+      '<div class="kb-hmeta"><span class="kb-htag"></span><span class="kb-hdot"></span><span class="kb-hdate"></span></div>'+
+      '<h3></h3><p class="kb-sum"></p><span class="kb-read">читать →</span>';
+    el.querySelector('.kb-htag').textContent=card.tag||'Заметка';
+    el.querySelector('.kb-hdate').textContent=card.date||'';
+    el.querySelector('h3').textContent=card.title||'Без названия';
+    el.querySelector('.kb-sum').textContent=card.summary||card.body||'';
+    el.querySelector('.kb-del').addEventListener('click',function(ev){ev.stopPropagation();
+      kbData=kbData.filter(function(x){return x.id!==card.id;});lsSet('abtp_kb_v1',kbData);
+      if(editorOpen&&ed.mode==='kb')closeEditor();renderKB();});
+    el.addEventListener('click',function(){openReader(pos);});
+    kbScroll.appendChild(el);});
+}
+document.getElementById('kbAdd').addEventListener('click',function(){
+  kbData.unshift({id:Date.now(),title:'Новая запись',tag:'Заметка',date:fmtDate(TODAY),
+    summary:'Краткое содержание для ленты…',body:'Полный текст записи…'});
+  lsSet('abtp_kb_v1',kbData);renderKB();openReader(0);});
+document.getElementById('kbPrev').addEventListener('click',function(){kbScroll.scrollBy({left:-350,behavior:'smooth'});});
+document.getElementById('kbNext').addEventListener('click',function(){kbScroll.scrollBy({left:350,behavior:'smooth'});});
+renderKB();
+
+/* окно чтения */
+var readerShade=document.getElementById('readerShade'),readerEl=document.getElementById('reader'),
+    readerOpen=false,kbReaderIdx=0;
+function openReader(idx){kbReaderIdx=idx;var c=kbData[idx];if(!c)return;
+  readerEl.querySelector('.reader-tag').textContent=c.tag||'Заметка';
+  readerEl.querySelector('.reader-date').textContent=c.date||'';
+  readerEl.querySelector('h2').textContent=c.title||'Без названия';
+  readerEl.querySelector('.reader-text').textContent=c.body||c.summary||'';
+  readerShade.classList.add('open');readerEl.classList.add('open');readerOpen=true;}
+function closeReader(){readerShade.classList.remove('open');readerEl.classList.remove('open');readerOpen=false;}
+document.getElementById('readerClose').addEventListener('click',closeReader);
+document.getElementById('readerCloseBtn').addEventListener('click',closeReader);
+readerShade.addEventListener('click',closeReader);
+document.getElementById('readerEdit').addEventListener('click',function(){var i=kbReaderIdx;closeReader();openEditor('kb',i);});
+document.getElementById('readerDel').addEventListener('click',function(){
+  var id=kbData[kbReaderIdx]?kbData[kbReaderIdx].id:null;if(id==null)return;
+  kbData=kbData.filter(function(x){return x.id!==id;});lsSet('abtp_kb_v1',kbData);
+  closeReader();if(editorOpen&&ed.mode==='kb')closeEditor();renderKB();});
+
+/* ============ универсальный редактор ============ */
+var editor=document.getElementById('editor'),shade=document.getElementById('edShade'),
+    edBodyWrap=document.getElementById('edBody'),edStatus=document.getElementById('edStatus'),
+    edCount=document.getElementById('edCount'),edCrumb=document.getElementById('edCrumb'),
+    edReset=document.getElementById('edReset'),editorOpen=false,saveT=null;
+var ed={mode:null,idx:null,fields:[],inputs:{}};
+function collLen(){return ed.mode==='cell'?TOTAL:ed.mode==='goal'?goalEls.length:kbData.length;}
+function curData(){if(ed.mode==='cell')return cellData[ed.idx]||{};
+  if(ed.mode==='goal')return goalData[ed.idx]||{};return kbData[ed.idx]||{};}
+function defaultFor(key){
+  if(ed.mode==='cell')return key==='t'?defTitle(ed.idx):defBody(ed.idx);
+  if(ed.mode==='goal'){var el=goalEls[ed.idx];var node=el&&el.querySelector('[data-gf="'+key+'"]');return node?node.textContent:'';}
+  return '';}
+function buildFields(){
+  edBodyWrap.innerHTML='';ed.inputs={};ed.fields=[];
+  if(ed.mode==='cell'){
+    ed.fields=[{key:'t',label:'Заголовок карточки',type:'input'},{key:'c',label:'Содержание задачи',type:'text'}];
+  }else if(ed.mode==='goal'){
+    (GOAL_ORDER[ed.idx]||['title','body']).forEach(function(gf){
+      ed.fields.push({key:gf,label:GOAL_LABELS[gf]||gf,type:(gf==='body'||gf==='quote')?'text':'input'});});
+  }else{
+    ed.fields=[{key:'title',label:'Название',type:'input'},{key:'tag',label:'Тег / рубрика',type:'input'},
+      {key:'summary',label:'Краткое содержание (для ленты)',type:'text'},{key:'body',label:'Полный текст записи',type:'text'}];
+  }
+  ed.fields.forEach(function(f){
+    var wrap=document.createElement('div');wrap.className='ed-field'+(f.type==='text'?' grow':'');
+    var lab=document.createElement('label');lab.textContent=f.label;wrap.appendChild(lab);
+    var val=curData()[f.key];if(val===undefined)val=defaultFor(f.key);
+    var inp;
+    if(f.type==='text'){inp=document.createElement('textarea');inp.className='ed-text';}
+    else{inp=document.createElement('input');inp.className='ed-input';inp.type='text';}
+    inp.value=(val===undefined||val===null)?'':val;
+    wrap.appendChild(inp);edBodyWrap.appendChild(wrap);ed.inputs[f.key]=inp;
+    inp.addEventListener('input',scheduleSave);
+  });
+  if(ed.mode==='goal')edBodyWrap.appendChild(makeTagsEditor(ed.idx));
+}
+function makeTagsEditor(gid){
+  var wrap=document.createElement('div');wrap.className='ed-field';
+  var lab=document.createElement('label');lab.textContent='Блоки-теги (как «Дефицит витамина D»)';wrap.appendChild(lab);
+  var chips=document.createElement('div');chips.className='ptags';chips.style.marginBottom='8px';wrap.appendChild(chips);
+  var row=document.createElement('div');row.style.display='flex';row.style.gap='8px';
+  var inp=document.createElement('input');inp.className='ed-input';inp.style.flex='1';inp.placeholder='Новый блок…';
+  var add=document.createElement('button');add.type='button';add.className='ed-btn';add.textContent='+ блок';
+  row.appendChild(inp);row.appendChild(add);wrap.appendChild(row);
+  function getTags(){var s=goalData[gid];if(s&&Array.isArray(s.tags))return s.tags;return (GOAL_DEFAULT_TAGS[gid]||[]);}
+  function persist(arr){goalData[gid]=goalData[gid]||{};goalData[gid].tags=arr;lsSet('abtp_goals_v1',goalData);applyGoal(gid);paint();
+    edStatus.textContent='блок обновлён ✓';edStatus.classList.add('ok');}
+  function paint(){chips.innerHTML='';var t=getTags();
+    if(!t.length){var em=document.createElement('span');em.style.cssText='font-family:var(--mono);font-size:11px;color:var(--faint)';em.textContent='блоков нет — добавьте ниже';chips.appendChild(em);}
+    t.forEach(function(txt,i){var c=document.createElement('span');c.className='ptag';c.style.cursor='default';
+      c.appendChild(document.createTextNode(txt));
+      var x=document.createElement('button');x.type='button';x.textContent='✕';x.style.cssText='margin-left:7px;color:var(--faint);font-size:11px';
+      x.addEventListener('click',function(){var arr=getTags().slice();arr.splice(i,1);persist(arr);});
+      c.appendChild(x);chips.appendChild(c);});}
+  function doAdd(){var v=inp.value.trim();if(!v)return;var arr=getTags().slice();arr.push(v);inp.value='';persist(arr);}
+  add.addEventListener('click',doAdd);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doAdd();}});
+  paint();return wrap;
+}
+function crumbHTML(){
+  if(ed.mode==='cell'){var c=cellOf(ed.idx);
+    return '<span class="cb"><span class="dot" style="background:'+POSTS[c.p].c+'"></span>'+POSTS[c.p].n+'</span>'+
+           '<span class="cb"><span class="dot" style="background:'+INDS[c.i].c+'"></span>'+INDS[c.i].n+'</span>'+
+           '<span class="cb">Контур '+(c.t+1)+' · '+TASKS[c.t].sh+'</span>';}
+  if(ed.mode==='goal')return '<span class="cb"><span class="dot" style="background:var(--bilberry)"></span>Стратегическая цель '+(ed.idx+1)+'</span>';
+  return '<span class="cb"><span class="dot" style="background:var(--moss)"></span>База знаний · запись '+(ed.idx+1)+'</span>';}
+function openEditor(mode,idx){
+  ed.mode=mode;ed.idx=idx;
+  edCrumb.innerHTML=crumbHTML();
+  edCount.textContent=pad(idx+1)+' / '+pad(collLen());
+  buildFields();
+  edReset.classList.toggle('hide',mode==='kb');
+  edReset.textContent=(mode==='goal')?'сброс к исходному':'сброс';
+  edStatus.textContent='автосохранение включено';edStatus.classList.remove('ok');
+  editor.classList.add('open');shade.classList.add('open');editorOpen=true;
+  var first=edBodyWrap.querySelector('input,textarea');if(first)setTimeout(function(){first.focus();},320);
+}
+function closeEditor(){editor.classList.remove('open');shade.classList.remove('open');editorOpen=false;}
+function flash(msg){edStatus.textContent=msg;edStatus.classList.add('ok');}
+function scheduleSave(){clearTimeout(saveT);edStatus.textContent='сохранение…';edStatus.classList.remove('ok');saveT=setTimeout(saveEditor,400);}
+function saveEditor(){
+  if(ed.mode==='cell'){var v={};ed.fields.forEach(function(f){v[f.key]=ed.inputs[f.key].value;});
+    cellData[ed.idx]=v;lsSet('abtp_cells_v1',cellData);voxels[ed.idx].classList.add('filled');}
+  else if(ed.mode==='goal'){var o=goalData[ed.idx]||(goalData[ed.idx]={});
+    ed.fields.forEach(function(f){o[f.key]=ed.inputs[f.key].value;});lsSet('abtp_goals_v1',goalData);applyGoal(ed.idx);}
+  else{var d=kbData[ed.idx];if(d){d.title=ed.inputs.title.value;d.tag=ed.inputs.tag.value;
+    d.summary=ed.inputs.summary.value;d.body=ed.inputs.body.value;lsSet('abtp_kb_v1',kbData);renderKB();}}
+  flash('сохранено ✓');
+}
+function navEditor(dir){var n=collLen();if(!n)return;openEditor(ed.mode,(ed.idx+dir+n)%n);}
+document.getElementById('edClose').addEventListener('click',closeEditor);
+shade.addEventListener('click',closeEditor);
+document.getElementById('edPrev').addEventListener('click',function(){navEditor(-1);});
+document.getElementById('edNext').addEventListener('click',function(){navEditor(1);});
+edReset.addEventListener('click',function(){
+  if(ed.mode==='cell'){delete cellData[ed.idx];lsSet('abtp_cells_v1',cellData);voxels[ed.idx].classList.remove('filled');}
+  else if(ed.mode==='goal'){delete goalData[ed.idx];lsSet('abtp_goals_v1',goalData);applyGoal(ed.idx);}
+  buildFields();flash('сброшено к шаблону');
+});
+
+/* ============ партнёры ============ */
+var ANIMAL=['крс','оленеводство','лошад','птиц','яичн','молок','рыб','дич','пушнин','скот','мяс'],
+    PLANT=['картофел','овощ','дикорос','лес','корм','растен','теплиц','зерн'];
+var partners=lsGet('abtp_partners_v1');
+if(!partners)partners=[
+  {id:1,name:'Агрохолдинг «Туймаада»',area:'240 га',dir:'КРС, молокопроизводство'},
+  {id:2,name:'Тепличный комплекс «Якутский»',area:'12 га',dir:'Овощи закрытого грунта'},
+  {id:3,name:'КФХ «Оленёк»',area:'1 200 га',dir:'Оленеводство'}];
+var grid=document.getElementById('pGrid');
+function catColor(dir){var d=(dir||'').toLowerCase();
+  for(var a=0;a<ANIMAL.length;a++)if(d.indexOf(ANIMAL[a])>-1)return'var(--wood)';
+  for(var b=0;b<PLANT.length;b++)if(d.indexOf(PLANT[b])>-1)return'var(--moss)';
+  return'var(--bilberry)';}
+function parseArea(s){var m=String(s||'').replace(/\s/g,'').match(/([\d.,]+)/);if(!m)return null;
+  var n=parseFloat(m[1].replace(',','.'));if(isNaN(n))return null;
+  if(/м²|m2|кв\.?м/i.test(s))n/=10000;return n;}
+function renderPartners(){
+  grid.innerHTML='';
+  if(!partners.length){grid.innerHTML='<div class="p-empty">Партнёры пока не добавлены — заполните форму выше</div>';}
+  partners.forEach(function(p){
+    var card=document.createElement('article');card.className='p-card';card.style.setProperty('--cc',catColor(p.dir));
+    card.innerHTML='<h3></h3><div class="area"><span class="av"></span><small>заявленная площадь</small></div><span class="dir"></span><button class="p-del" title="Удалить">✕</button>';
+    card.querySelector('h3').textContent=p.name;
+    card.querySelector('.av').textContent=p.area||'—';
+    card.querySelector('.dir').textContent=p.dir||'—';
+    card.querySelector('.p-del').addEventListener('click',function(){
+      partners=partners.filter(function(x){return x.id!==p.id;});lsSet('abtp_partners_v1',partners);renderPartners();});
+    grid.appendChild(card);});
+  document.getElementById('stCount').textContent=partners.length;
+  var tot=0;partners.forEach(function(p){var n=parseArea(p.area);if(n)tot+=n;});
+  document.getElementById('stArea').textContent=tot?tot.toLocaleString('ru-RU',{maximumFractionDigits:1})+' га':'—';
+  var dirs={};partners.forEach(function(p){if(p.dir)dirs[p.dir.trim().toLowerCase()]=1;});
+  document.getElementById('stDir').textContent=Object.keys(dirs).length;
+}
+document.getElementById('pForm').addEventListener('submit',function(e){e.preventDefault();
+  var n=document.getElementById('pName').value.trim(),a=document.getElementById('pArea').value.trim(),d=document.getElementById('pDir').value.trim();
+  if(!n)return;
+  partners.unshift({id:Date.now(),name:n,area:a||'уточняется',dir:d});
+  lsSet('abtp_partners_v1',partners);renderPartners();
+  document.getElementById('pName').value='';document.getElementById('pArea').value='';document.getElementById('pDir').value='';
+  document.getElementById('pName').focus();});
+renderPartners();
+
+/* ============ финансирование ============ */
+var FY0=2026,FY1=2040;
+var KEYS=['total','state','federal','extra','income'];
+var SERIES=[{k:'total',c:'#3A4042',l:'Общий бюджет'},
+            {k:'state',c:'#49583B',l:'Бюджет РС(Я)'},
+            {k:'federal',c:'#4A5A85',l:'Федеральный бюджет'},
+            {k:'extra',c:'#8A6A4C',l:'Внебюджетные инвестиции'},
+            {k:'income',c:'#A84732',l:'Доходы от деятельности'}];
+var META={total:{label:'Общий бюджет проекта',unit:'млн ₽'},state:{label:'Государственный бюджет РС(Я)',unit:'млн ₽'},
+  federal:{label:'Федеральный бюджет',unit:'млн ₽'},extra:{label:'Внебюджетные инвестиции',unit:'млн ₽'},
+  income:{label:'Доходы от деятельности',unit:'млн ₽'}};
+function ease(t){return t*t*(3-2*t);}
+function seedFinance(){var d={};for(var y=FY0;y<=FY1;y++){var t=(y-FY0)/(FY1-FY0),e=ease(t);
+  var federal=Math.round(180+3600*e),state=Math.round(140+2400*e),
+      extra=Math.round(90+5200*e*e+600*e),income=Math.round(Math.max(0,t-0.15)*7200*e),
+      total=federal+state+extra;
+  d[y]={total:total,state:state,federal:federal,extra:extra,income:income};}return d;}
+function loadFinance(){var base=seedFinance(),saved=lsGet('abtp_finance_v1')||{},d={};
+  for(var y=FY0;y<=FY1;y++){d[y]={};KEYS.forEach(function(k){var sv=saved[y]&&saved[y][k];d[y][k]=(typeof sv==='number')?sv:base[y][k];});}
+  return d;}
+var finance=loadFinance(),selYear=FY0;
+var yearStrip=document.getElementById('yearStrip'),finCards=document.getElementById('finCards'),
+    finChart=document.getElementById('finChart'),finTip=document.getElementById('finTip'),finLeg=document.getElementById('finLeg');
+function buildYearStrip(){yearStrip.innerHTML='';
+  for(var y=FY0;y<=FY1;y++){(function(y){var b=document.createElement('button');b.className='ybtn'+(y===selYear?' on':'');b.textContent=y;
+    b.addEventListener('click',function(){selYear=y;yearStrip.querySelectorAll('.ybtn').forEach(function(x){x.classList.remove('on');});b.classList.add('on');renderCards();});
+    yearStrip.appendChild(b);})(y);}}
+function subText(m,y){var f=finance[y],tot=f.total||0;
+  if(m==='total'){var comp=(f.state||0)+(f.federal||0)+(f.extra||0);return 'компоненты: '+fmtNum(comp)+' млн ₽'+(comp!==tot?' · ≠ сумме':'');}
+  if(m==='income')return 'доходы года';
+  var pct=tot>0?Math.round(f[m]/tot*100):0;return pct+' % от общего бюджета';}
+function renderCards(){finCards.innerHTML='';
+  KEYS.forEach(function(m){var card=document.createElement('div');card.className='fin-card';card.dataset.m=m;
+    card.innerHTML='<span class="fin-clabel">'+META[m].label+'</span>'+
+      '<div class="fin-cval"><input type="number" min="0" step="1" class="fin-in" value="'+(finance[selYear][m]||0)+'"><span class="fin-unit">'+META[m].unit+'</span></div>'+
+      '<span class="fin-csub">'+subText(m,selYear)+'</span>';
+    var input=card.querySelector('.fin-in');
+    input.addEventListener('input',function(){var v=parseInt(input.value,10);if(isNaN(v))v=0;
+      finance[selYear][m]=v;lsSet('abtp_finance_v1',finance);paintSubs();drawChart();updateSummary();});
+    finCards.appendChild(card);});}
+function paintSubs(){finCards.querySelectorAll('.fin-card').forEach(function(card){
+  card.querySelector('.fin-csub').textContent=subText(card.dataset.m,selYear);});}
+function updateSummary(){var s=0;for(var y=FY0;y<=FY1;y++)s+=(finance[y].total||0);
+  document.getElementById('finSum').textContent=fmtNum(s);}
+function buildLegend(){finLeg.innerHTML='';SERIES.forEach(function(s){
+  var sp=document.createElement('span');sp.innerHTML='<i style="background:'+s.c+'"></i>'+s.l;finLeg.appendChild(sp);});}
+var finSvg,finHover,finHLine,finHD=[];
+function drawChart(){
+  var W=760,H=380,padL=48,padR=16,padT=18,padB=34,years=[],n;
+  for(var y=FY0;y<=FY1;y++)years.push(y);n=years.length;
+  var max=1;years.forEach(function(y){SERIES.forEach(function(s){var v=finance[y][s.k]||0;if(v>max)max=v;});});max=max*1.12||1;
+  var plotW=W-padL-padR,plotH=H-padT-padB;
+  function X(i){return padL+(n<=1?plotW/2:plotW*i/(n-1));}
+  function Y(v){return padT+plotH*(1-v/max);}
+  var svg='';
+  for(var g=0;g<=4;g++){var gy=padT+plotH*g/4,val=max*(1-g/4);
+    svg+='<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="rgba(70,78,62,.14)" stroke-width="1"/>';
+    svg+='<text x="'+(padL-8)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#878D7E">'+(val/1000).toFixed(1)+'</text>';}
+  years.forEach(function(y,i){if(i%2===0||i===n-1)svg+='<text x="'+X(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#878D7E">'+String(y).slice(2)+'</text>';});
+  svg+='<text x="'+padL+'" y="13" font-family="JetBrains Mono,monospace" font-size="10" fill="#989E8E">млрд ₽</text>';
+  SERIES.forEach(function(s){var pts=years.map(function(y,i){return X(i).toFixed(1)+','+Y(finance[y][s.k]||0).toFixed(1);}).join(' ');
+    svg+='<polyline points="'+pts+'" fill="none" stroke="'+s.c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>';});
+  SERIES.forEach(function(s){years.forEach(function(y,i){svg+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(finance[y][s.k]||0).toFixed(1)+'" r="2.4" fill="'+s.c+'"/>';});});
+  svg+='<g id="finHover" style="opacity:0"><line id="finHLine" y1="'+padT+'" y2="'+(padT+plotH)+'" stroke="#3A4042" stroke-width="1" stroke-dasharray="3 3"/>';
+  SERIES.forEach(function(s,i){svg+='<circle id="finHD'+i+'" r="4.2" fill="#FBFBF7" stroke="'+s.c+'" stroke-width="2.4"/>';});
+  svg+='</g>';
+  var old=finChart.querySelector('svg');if(old)old.remove();
+  var ns='http://www.w3.org/2000/svg',el=document.createElementNS(ns,'svg');
+  el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('preserveAspectRatio','none');el.innerHTML=svg;
+  finChart.insertBefore(el,finTip);finSvg=el;
+  finHover=el.querySelector('#finHover');finHLine=el.querySelector('#finHLine');
+  finHD=SERIES.map(function(s,i){return el.querySelector('#finHD'+i);});
+  el.addEventListener('mousemove',function(e){var rect=el.getBoundingClientRect();
+    var px=(e.clientX-rect.left)/rect.width*W,i=Math.round((px-padL)/plotW*(n-1));i=Math.max(0,Math.min(n-1,i));var yi=years[i];
+    finHLine.setAttribute('x1',X(i));finHLine.setAttribute('x2',X(i));
+    SERIES.forEach(function(s,k){finHD[k].setAttribute('cx',X(i));finHD[k].setAttribute('cy',Y(finance[yi][s.k]||0));});
+    finHover.style.opacity='1';
+    var html='<b>'+yi+'</b><br>';SERIES.forEach(function(s){html+='<span style="color:'+s.c+'">●</span> '+s.l+': <b>'+fmtNum(finance[yi][s.k]||0)+'</b><br>';});
+    finTip.innerHTML=html;finTip.classList.add('show');
+    var leftPx=X(i)/W*rect.width;finTip.style.left=Math.min(Math.max(6,leftPx+14),rect.width-188)+'px';finTip.style.top='10px';});
+  el.addEventListener('mouseleave',function(){finHover.style.opacity='0';finTip.classList.remove('show');});
+}
+buildYearStrip();buildLegend();renderCards();updateSummary();drawChart();
+
+/* ============ этапы ============ */
+var stages=lsGet('abtp_stages_v1');
+if(!stages)stages=[
+  {id:1,date:'2026-09-01',title:'Утверждение концепции',desc:'Защита концепции и дорожной карты перед руководством РС(Я).',budget:0},
+  {id:2,date:'2027-03-15',title:'Проектирование инфраструктуры',desc:'Инженерные изыскания, учёт вечной мерзлоты, логистика, энергоконтур.',budget:450},
+  {id:3,date:'2028-06-01',title:'Запуск пилотных теплиц',desc:'Первые модули закрытого грунта и рециркуляции.',budget:1200},
+  {id:4,date:'2029-01-10',title:'Биотех-институт',desc:'Открытие института изучения Севера и Арктики.',budget:3000},
+  {id:5,date:'2030-12-31',title:'Первая очередь парка',desc:'Ввод в эксплуатацию первой очереди АгроБиоТехноПарка.',budget:8000}
+];
+var selStageId=stages.length?stages[0].id:null;
+var stgTrack=document.getElementById('stgTrack'),stgDetail=document.getElementById('stgDetail');
+function renderStages(){
+  var sorted=stages.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  if(!sorted.length){stgTrack.innerHTML='';stgDetail.innerHTML='<div class="stg-empty">Событий нет — добавьте первое</div>';return;}
+  if(!sorted.some(function(s){return s.id===selStageId;}))selStageId=sorted[0].id;
+  stgTrack.innerHTML='';
+  sorted.forEach(function(s){var pin=document.createElement('div');pin.className='stg-pin'+(s.id===selStageId?' on':'');
+    pin.innerHTML='<span class="stg-date">'+fmtDate(s.date)+'</span><span class="stg-axis"><span class="stg-dot"></span></span><span class="stg-mini"></span>';
+    pin.querySelector('.stg-mini').textContent=s.title||'Без названия';
+    pin.addEventListener('click',function(){selStageId=s.id;renderStages();});
+    stgTrack.appendChild(pin);
+    if(s.id===selStageId)setTimeout(function(){pin.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});},30);});
+  var ev=sorted.find(function(s){return s.id===selStageId;});
+  stgDetail.innerHTML='';
+  if(!ev)return;
+  var d=document.createElement('div');d.className='stg-detail';
+  d.innerHTML=
+    '<div><label class="lbl">Дата</label><input type="date" class="in" id="stDate" value="'+esc(ev.date)+'"></div>'+
+    '<div><label class="lbl">Бюджет, млн ₽</label><input type="number" min="0" class="in" id="stBudget" value="'+(ev.budget||0)+'"></div>'+
+    '<div class="full"><label class="lbl">Название</label><input type="text" class="in" id="stTitle" value="'+esc(ev.title)+'"></div>'+
+    '<div class="full"><label class="lbl">Описание</label><textarea class="ta" id="stDesc">'+esc(ev.desc)+'</textarea></div>'+
+    '<div class="stg-actions"><span style="font-family:var(--mono);font-size:12px;color:var(--stonet)">событие '+pad(sorted.indexOf(ev)+1)+' / '+pad(sorted.length)+'</span>'+
+      '<span style="flex:1"></span><button class="ed-btn warn" id="stDel">удалить событие</button></div>';
+  stgDetail.appendChild(d);
+  function bind(id,key,isNum,rerender){var el=d.querySelector('#'+id);
+    el.addEventListener('input',function(){ev[key]=isNum?(parseInt(el.value,10)||0):el.value;lsSet('abtp_stages_v1',stages);
+      if(rerender){var sc=stgTrack.querySelector('.stg-pin.on .stg-mini');}
+      if(key==='title'){var m=stgTrack.querySelector('.stg-pin.on .stg-mini');if(m)m.textContent=ev.title||'Без названия';}
+      if(key==='date'){/* пересортировка — перерисуем пины, сохранив выбор */ var sid=selStageId;renderStagesPinsOnly();selStageId=sid;}});}
+  bind('stDate','date',false);bind('stBudget','budget',true);bind('stTitle','title',false);
+  d.querySelector('#stDesc').addEventListener('input',function(){ev.desc=d.querySelector('#stDesc').value;lsSet('abtp_stages_v1',stages);});
+  d.querySelector('#stDel').addEventListener('click',function(){stages=stages.filter(function(x){return x.id!==ev.id;});
+    lsSet('abtp_stages_v1',stages);selStageId=stages.length?stages[0].id:null;renderStages();});
+}
+function renderStagesPinsOnly(){ /* лёгкая перерисовка пинов при смене даты без потери фокуса ввода */
+  var sorted=stages.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  var pins=stgTrack.querySelectorAll('.stg-pin');
+  sorted.forEach(function(s,i){if(pins[i]){pins[i].querySelector('.stg-date').textContent=fmtDate(s.date);
+    pins[i].querySelector('.stg-mini').textContent=s.title||'Без названия';
+    pins[i].classList.toggle('on',s.id===selStageId);}});
+}
+document.getElementById('stgAdd').addEventListener('click',function(){
+  var nid=Date.now();stages.push({id:nid,date:TODAY,title:'Новое событие',desc:'Описание этапа…',budget:0});
+  lsSet('abtp_stages_v1',stages);selStageId=nid;renderStages();});
+renderStages();
+
+/* ============ канбан ============ */
+var kanban=lsGet('abtp_kanban_v1');
+if(!kanban)kanban={columns:[{id:'c1',title:'Предстоит'},{id:'c2',title:'В работе'},{id:'c3',title:'Выполнено'}],
+  cards:[
+    {id:1,col:'c1',title:'Согласование с Правительством РС(Я)',deadline:'30.09.2026',desc:'Защита концепции и дорожной карты.'},
+    {id:2,col:'c1',title:'Подбор площадки',deadline:'15.11.2026',desc:'Инженерные изыскания, мерзлота, логистика.'},
+    {id:3,col:'c2',title:'ТЗ на цифровой контур',deadline:'20.08.2026',desc:'Платформа управления, ИИ-модули, датчики.'},
+    {id:4,col:'c3',title:'Паспорт проекта',deadline:'10.07.2026',desc:'Подготовлен департаментом инвестпроектов.'}
+  ]};
+var kanBoard=document.getElementById('kanBoard');
+function renderKanban(){kanBoard.innerHTML='';
+  kanban.columns.forEach(function(col){
+    var colEl=document.createElement('div');colEl.className='kcol';
+    var cards=kanban.cards.filter(function(c){return c.col===col.id;});
+    colEl.innerHTML='<div class="kcol-head"><input class="kcol-title" value="'+esc(col.title)+'">'+
+      '<span class="kcol-count">'+cards.length+'</span><button class="kcol-add" title="Добавить задачу">+ задача</button></div>'+
+      '<div class="kcol-body"></div>';
+    var body=colEl.querySelector('.kcol-body');
+    var titleInp=colEl.querySelector('.kcol-title');
+    titleInp.addEventListener('input',function(){col.title=titleInp.value;lsSet('abtp_kanban_v1',kanban);});
+    colEl.querySelector('.kcol-add').addEventListener('click',function(){
+      kanban.cards.push({id:Date.now(),col:col.id,title:'Новая задача',deadline:'',desc:''});
+      lsSet('abtp_kanban_v1',kanban);renderKanban();});
+    cards.forEach(function(card){body.appendChild(makeKanCard(card));});
+    body.addEventListener('dragover',function(e){e.preventDefault();body.classList.add('over');});
+    body.addEventListener('dragleave',function(){body.classList.remove('over');});
+    body.addEventListener('drop',function(e){e.preventDefault();body.classList.remove('over');
+      var cid=parseInt(e.dataTransfer.getData('text/plain'),10);var c=kanban.cards.find(function(x){return x.id===cid;});
+      if(c&&c.col!==col.id){c.col=col.id;lsSet('abtp_kanban_v1',kanban);renderKanban();}});
+    kanBoard.appendChild(colEl);});
+  var addc=document.createElement('button');addc.className='kan-addcol';addc.textContent='+ добавить колонку';
+  addc.addEventListener('click',function(){kanban.columns.push({id:'c'+Date.now(),title:'Новая колонка'});lsSet('abtp_kanban_v1',kanban);renderKanban();});
+  kanBoard.appendChild(addc);
+}
+function makeKanCard(card){
+  var el=document.createElement('div');el.className='kan-card';el.draggable=true;
+  el.innerHTML='<div class="kan-top"><span class="kan-grip" title="перетащить">⋮⋮</span><button class="kan-del" title="Удалить">✕</button></div>'+
+    '<input class="kin" value="'+esc(card.title)+'" placeholder="Название">'+
+    '<input class="kdate" value="'+esc(card.deadline)+'" placeholder="сроки (дд.мм.гггг)">'+
+    '<textarea class="kta" placeholder="описание">'+esc(card.desc)+'</textarea>';
+  el.querySelector('.kin').addEventListener('input',function(){card.title=this.value;lsSet('abtp_kanban_v1',kanban);});
+  el.querySelector('.kdate').addEventListener('input',function(){card.deadline=this.value;lsSet('abtp_kanban_v1',kanban);});
+  el.querySelector('.kta').addEventListener('input',function(){card.desc=this.value;lsSet('abtp_kanban_v1',kanban);});
+  el.querySelector('.kan-del').addEventListener('click',function(){kanban.cards=kanban.cards.filter(function(x){return x.id!==card.id;});lsSet('abtp_kanban_v1',kanban);renderKanban();});
+  el.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',card.id);e.dataTransfer.effectAllowed='move';el.classList.add('dragging');});
+  el.addEventListener('dragend',function(){el.classList.remove('dragging');});
+  return el;
+}
+renderKanban();
+})();
+</script>
+</body>
+</html>
